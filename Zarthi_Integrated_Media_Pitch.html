@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zarthi — Integrated Media Strategy Pitch</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0d0d0d;--paper:#f8f6f1;--gold:#c9a84c;--gold-lt:#f0e6c8;
+  --steel:#2a2e3d;--mist:#e8e5df;--accent:#1a3a5c;--accent-lt:#d4e3f0;
+  --red:#c94c4c;--green:#3a7a5a;--r:6px
+}
+body{background:var(--paper);color:var(--ink);font-family:'Georgia',serif;min-height:100vh}
+.shell{display:flex;height:100vh;overflow:hidden}
+.nav{width:210px;background:var(--steel);flex-shrink:0;overflow-y:auto;padding:16px 0;position:sticky;top:0;height:100vh}
+.nav-logo{padding:12px 16px 20px;border-bottom:0.5px solid rgba(255,255,255,0.1);margin-bottom:8px}
+.nav-logo .ag{font-size:9px;letter-spacing:3px;color:rgba(255,255,255,0.4);text-transform:uppercase;font-family:sans-serif}
+.nav-logo .cl{font-size:13px;font-weight:700;color:var(--gold);font-family:sans-serif;margin-top:2px}
+.nav-item{padding:8px 16px;cursor:pointer;border-left:2px solid transparent;transition:all 0.15s;font-family:sans-serif}
+.nav-item:hover{background:rgba(255,255,255,0.05)}
+.nav-item.active{border-left-color:var(--gold);background:rgba(201,168,76,0.1)}
+.nav-num{font-size:9px;color:rgba(255,255,255,0.3);letter-spacing:1px;text-transform:uppercase}
+.nav-label{font-size:11px;color:rgba(255,255,255,0.75);margin-top:1px}
+.nav-item.active .nav-label{color:var(--gold)}
+.main{flex:1;overflow-y:auto;background:var(--paper)}
+.slide{display:none;min-height:100vh;padding:48px 56px;animation:fadeIn 0.2s ease}
+.slide.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.tag{display:inline-block;font-family:sans-serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:3px 10px;border:0.5px solid var(--gold);color:var(--gold);border-radius:2px;margin-bottom:16px}
+.h1{font-size:38px;line-height:1.15;color:var(--ink);font-weight:400;max-width:620px}
+.h1 em{font-style:italic;color:var(--accent)}
+.h2{font-size:24px;color:var(--ink);font-weight:400;margin-bottom:6px}
+.h3{font-family:sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(13,13,13,0.45);margin-bottom:24px}
+.rule{height:0.5px;background:var(--mist);margin:24px 0}
+.kv-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
+.kv{background:#fff;border:0.5px solid var(--mist);border-radius:var(--r);padding:16px}
+.kv-num{font-size:26px;color:var(--accent);font-family:sans-serif;font-weight:600}
+.kv-lbl{font-size:11px;color:rgba(13,13,13,0.5);font-family:sans-serif;margin-top:4px;line-height:1.4}
+.kv-src{font-size:9px;color:rgba(13,13,13,0.3);font-family:sans-serif;margin-top:8px;text-transform:uppercase;letter-spacing:1px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:20px}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:20px}
+.card{background:#fff;border:0.5px solid var(--mist);border-radius:var(--r);padding:20px}
+.card-title{font-family:sans-serif;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.bar-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.bar-lbl{font-family:sans-serif;font-size:11px;color:var(--ink);min-width:90px}
+.bar-track{flex:1;height:6px;background:var(--mist);border-radius:3px;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px;background:var(--accent)}
+.bar-val{font-family:sans-serif;font-size:11px;color:rgba(13,13,13,0.5);min-width:36px;text-align:right}
+.insight-box{background:var(--steel);border-radius:var(--r);padding:20px 24px;margin-top:20px}
+.insight-box p{font-size:15px;color:rgba(255,255,255,0.85);line-height:1.65;font-style:italic}
+.insight-box cite{font-family:sans-serif;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--gold);display:block;margin-top:8px}
+.pill{display:inline-block;font-family:sans-serif;font-size:10px;padding:3px 10px;border-radius:20px;background:var(--accent-lt);color:var(--accent);margin:2px}
+.pill.gold{background:var(--gold-lt);color:#7a5a10}
+.pill.red{background:#f5e0e0;color:#8a2020}
+.pill.green{background:#d8f0e5;color:#1a5a3a}
+.cover-eyebrow{font-family:sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:24px}
+.cover-sub{font-family:sans-serif;font-size:14px;color:rgba(13,13,13,0.5);margin-top:16px;max-width:560px;line-height:1.7}
+.cover-meta{display:flex;gap:32px;margin-top:48px;padding-top:24px;border-top:0.5px solid var(--mist)}
+.meta-item{font-family:sans-serif}
+.meta-label{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(13,13,13,0.35)}
+.meta-val{font-size:13px;color:var(--ink);margin-top:2px}
+.src-bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.src-chip{font-family:sans-serif;font-size:9px;padding:2px 8px;border-radius:3px;letter-spacing:0.5px;text-transform:uppercase;background:var(--mist);color:rgba(13,13,13,0.5)}
+.big-stat{font-size:52px;font-weight:400;color:var(--accent);font-family:sans-serif;line-height:1}
+.big-stat-lbl{font-family:sans-serif;font-size:12px;color:rgba(13,13,13,0.5);margin-top:4px}
+.audience-persona{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.persona-card{background:#fff;border:0.5px solid var(--mist);border-radius:var(--r);padding:20px}
+.persona-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;padding-bottom:14px;border-bottom:0.5px solid var(--mist)}
+.persona-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:sans-serif;font-size:14px;font-weight:600;flex-shrink:0}
+.persona-name{font-size:14px;color:var(--ink)}
+.persona-role{font-family:sans-serif;font-size:11px;color:rgba(13,13,13,0.45);margin-top:1px}
+.persona-row{display:flex;justify-content:space-between;margin-bottom:8px}
+.persona-key{font-family:sans-serif;font-size:10px;color:rgba(13,13,13,0.45)}
+.persona-value{font-family:sans-serif;font-size:10px;color:var(--ink);text-align:right;max-width:200px}
+.pain-row{margin-bottom:6px;display:flex;align-items:flex-start;gap:6px}
+.pain-dot{width:5px;height:5px;border-radius:50%;background:var(--red);flex-shrink:0;margin-top:5px}
+.pain-text{font-family:sans-serif;font-size:11px;color:rgba(13,13,13,0.65);line-height:1.5}
+.comp-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:20px}
+.comp-card{background:#fff;border:0.5px solid var(--mist);border-radius:var(--r);padding:14px}
+.comp-name{font-size:14px;color:var(--ink);margin-bottom:8px}
+.comp-type{font-family:sans-serif;font-size:9px;letter-spacing:1px;text-transform:uppercase;padding:2px 6px;border-radius:2px;margin-bottom:10px;display:inline-block}
+.t-jobs{background:#e8f0fe;color:#1a3a8a}
+.t-skill{background:#d5ead9;color:#1a5a3a}
+.t-ment{background:#f5e8f0;color:#5a1a4a}
+.t-biz{background:#fdf5e4;color:#7a5a10}
+.comp-gap{font-family:sans-serif;font-size:10px;color:rgba(13,13,13,0.5);line-height:1.5}
+.opp-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px}
+.opp-num{font-family:sans-serif;font-size:18px;font-weight:600;color:var(--gold);min-width:28px}
+.opp-text{font-size:13px;color:var(--ink);line-height:1.55;padding-top:2px}
+.phase-strip{display:flex;gap:0;margin-top:24px;border-radius:var(--r);overflow:hidden;border:0.5px solid var(--mist)}
+.phase-block{flex:1;padding:24px 18px;border-right:0.5px solid var(--mist)}
+.phase-block:last-child{border-right:none}
+.phase-block.p1{background:#f0e9d5}
+.phase-block.p2{background:#dbe9f5}
+.phase-block.p3{background:#d5ead9}
+.phase-head{font-family:sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
+.p1 .phase-head{color:#7a5a10}
+.p2 .phase-head{color:#1a3a5c}
+.p3 .phase-head{color:#1a5a3a}
+.phase-period{font-size:17px;color:var(--ink);margin-bottom:10px}
+.phase-obj{font-family:sans-serif;font-size:11px;color:rgba(13,13,13,0.6);margin-bottom:10px;line-height:1.5}
+.phase-ch{font-family:sans-serif;font-size:10px;color:rgba(13,13,13,0.55);margin-top:5px;display:flex;align-items:center;gap:5px}
+.ch-dot{display:inline-block;width:5px;height:5px;border-radius:50%;flex-shrink:0}
+.channel-table{width:100%;border-collapse:collapse;margin-top:20px;font-family:sans-serif;font-size:12px}
+.channel-table th{background:var(--steel);color:rgba(255,255,255,0.7);padding:10px 12px;text-align:left;font-weight:400;font-size:10px;letter-spacing:1.5px;text-transform:uppercase}
+.channel-table td{padding:10px 12px;border-bottom:0.5px solid var(--mist);vertical-align:top;line-height:1.5;color:var(--ink)}
+.channel-table tr:last-child td{border-bottom:none}
+.channel-table tr:hover td{background:rgba(0,0,0,0.015)}
+.funnel-wrap{display:flex;gap:12px;margin-top:20px;align-items:flex-start}
+.funnel-stage{flex:1;border-radius:var(--r);overflow:hidden}
+.funnel-top{padding:12px 14px;font-family:sans-serif;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;font-weight:600}
+.funnel-body{padding:14px;background:#fff;border:0.5px solid var(--mist);border-top:none;border-bottom-left-radius:var(--r);border-bottom-right-radius:var(--r)}
+.funnel-body p{font-size:11px;font-family:sans-serif;color:rgba(13,13,13,0.6);line-height:1.6;margin-bottom:8px}
+.funnel-kpi{font-family:sans-serif;font-size:10px;background:var(--mist);padding:4px 8px;border-radius:3px;display:inline-block;margin-top:4px;color:rgba(13,13,13,0.6)}
+.pillar-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.pillar{border-radius:var(--r);padding:22px;border:0.5px solid var(--mist)}
+.pillar-ico{font-size:24px;margin-bottom:10px}
+.pillar-name{font-size:16px;color:var(--ink);margin-bottom:6px}
+.pillar-desc{font-family:sans-serif;font-size:11px;color:rgba(13,13,13,0.55);line-height:1.6;margin-bottom:12px}
+.pillar-formats{font-family:sans-serif;font-size:10px;color:rgba(13,13,13,0.4)}
+.p-teal{background:#eef8f4}
+.p-blue{background:#edf3fb}
+.p-amber{background:#fdf5e4}
+.p-steel{background:#eeeef5}
+.seo-section{background:#fff;border:0.5px solid var(--mist);border-radius:var(--r);padding:20px;margin-top:16px}
+.cluster-head{font-family:sans-serif;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.kw-row{display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:0.5px solid var(--mist)}
+.kw-row:last-child{border-bottom:none}
+.kw-term{font-family:sans-serif;font-size:12px;color:var(--ink)}
+.kw-vol{font-family:sans-serif;font-size:11px;color:rgba(13,13,13,0.4)}
+.kw-diff{font-family:sans-serif;font-size:9px;padding:1px 6px;border-radius:3px}
+.d-low{background:#d5ead9;color:#1a5a3a}
+.d-med{background:#fdf5e4;color:#7a5a10}
+.d-hi{background:#f5e0e0;color:#8a2020}
+.budget-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.budget-ch{font-family:sans-serif;font-size:11px;min-width:140px;color:var(--ink)}
+.budget-bar{flex:1;height:8px;background:var(--mist);border-radius:4px;overflow:hidden}
+.budget-fill{height:100%;border-radius:4px}
+.budget-pct{font-family:sans-serif;font-size:11px;color:rgba(13,13,13,0.5);min-width:32px;text-align:right}
+.kpi-table{width:100%;border-collapse:collapse;margin-top:20px;font-family:sans-serif;font-size:12px}
+.kpi-table th{padding:9px 12px;text-align:left;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(13,13,13,0.45);border-bottom:0.5px solid var(--mist);font-weight:400}
+.kpi-table td{padding:9px 12px;border-bottom:0.5px solid var(--mist);vertical-align:top;line-height:1.5;color:var(--ink)}
+.status-pill{display:inline-block;font-family:sans-serif;font-size:9px;padding:2px 8px;border-radius:10px;letter-spacing:0.5px}
+.s-aw{background:#e8f0fe;color:#1a3a8a}
+.s-co{background:#d5ead9;color:#1a5a3a}
+.s-en{background:#fdf5e4;color:#7a5a10}
+.nav-footer{padding:12px 16px;margin-top:16px;border-top:0.5px solid rgba(255,255,255,0.08)}
+.nav-footer p{font-family:sans-serif;font-size:9px;color:rgba(255,255,255,0.25);line-height:1.6}
+.slide-footer{margin-top:48px;padding-top:16px;border-top:0.5px solid var(--mist);font-family:sans-serif;font-size:10px;color:rgba(13,13,13,0.25);display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+<div class="shell">
+  <nav class="nav">
+    <div class="nav-logo">
+      <div class="ag">Integrated Media Strategy</div>
+      <div class="cl">Zarthi Pitch Deck</div>
+    </div>
+    <div id="nav-items"></div>
+    <div class="nav-footer"><p>Confidential.<br>Prepared by Integrated Media Group.<br>2025.</p></div>
+  </nav>
+  <div class="main" id="slide-container"></div>
+</div>
+
+<script>
+const slides = [
+  {
+    id:'cover', num:'00', label:'Cover',
+    html:`
+    <div class="tag">Integrated Media Strategy</div>
+    <div class="cover-eyebrow">Confidential — Prepared by Integrated Media Group</div>
+    <div class="h1">The <em>Professional Reckoning</em><br>A Full-Funnel Media Strategy for Zarthi</div>
+    <div class="cover-sub">How a category-defining platform for 5–15 year professionals earns attention, builds belief, and drives intent — across every channel that matters.</div>
+    <div class="cover-meta">
+      <div class="meta-item"><div class="meta-label">Client</div><div class="meta-val">Zarthi</div></div>
+      <div class="meta-item"><div class="meta-label">Category</div><div class="meta-val">Professional Growth Platform</div></div>
+      <div class="meta-item"><div class="meta-label">ICP</div><div class="meta-val">5–15 Years Work Experience</div></div>
+      <div class="meta-item"><div class="meta-label">Horizon</div><div class="meta-val">18-Month Phased Plan</div></div>
+      <div class="meta-item"><div class="meta-label">Prepared by</div><div class="meta-val">Integrated Media Group</div></div>
+    </div>
+    <div class="slide-footer"><span>Zarthi — Integrated Media Pitch</span><span>Slide 00 / 13</span></div>`
+  },
+  {
+    id:'market', num:'01', label:'Market Intelligence',
+    html:`
+    <div class="tag">Research — Market Landscape</div>
+    <div class="h2">The ₹3.8L Crore Professional Growth Market Is Being Disrupted</div>
+    <div class="h3">Sources: GWi, Statista, LinkedIn Economic Graph, NASSCOM, World Economic Forum 2024</div>
+    <div class="kv-row">
+      <div class="kv"><div class="kv-num">₹3.8L Cr</div><div class="kv-lbl">India's professional upskilling & talent economy (2024)</div><div class="kv-src">NASSCOM / Statista</div></div>
+      <div class="kv"><div class="kv-num">22%</div><div class="kv-lbl">CAGR of India's online learning and mentoring market</div><div class="kv-src">Inc42 / RedSeer 2024</div></div>
+      <div class="kv"><div class="kv-num">67M+</div><div class="kv-lbl">White-collar professionals with 5–15 yrs experience in India</div><div class="kv-src">MoSPI / LinkedIn Data</div></div>
+      <div class="kv"><div class="kv-num">43%</div><div class="kv-lbl">Mid-career professionals considering non-traditional income paths</div><div class="kv-src">GWi India Wave 2024</div></div>
+    </div>
+    <div class="two-col" style="margin-top:20px">
+      <div class="card">
+        <div class="card-title">Structural Tailwinds — % of ICP Professionals Affected</div>
+        <div class="bar-row"><div class="bar-lbl">AI disruption fear</div><div class="bar-track"><div class="bar-fill" style="width:78%"></div></div><div class="bar-val">78%</div></div>
+        <div class="bar-row"><div class="bar-lbl">Salary stagnation</div><div class="bar-track"><div class="bar-fill" style="width:65%"></div></div><div class="bar-val">65%</div></div>
+        <div class="bar-row"><div class="bar-lbl">Want mentorship</div><div class="bar-track"><div class="bar-fill" style="width:71%"></div></div><div class="bar-val">71%</div></div>
+        <div class="bar-row"><div class="bar-lbl">Side income interest</div><div class="bar-track"><div class="bar-fill" style="width:58%"></div></div><div class="bar-val">58%</div></div>
+        <div class="bar-row"><div class="bar-lbl">Entrepreneur ambition</div><div class="bar-track"><div class="bar-fill" style="width:49%"></div></div><div class="bar-val">49%</div></div>
+        <div class="src-bar"><span class="src-chip">GWi India 2024</span><span class="src-chip">LinkedIn Talent Trends</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">The Timing Signal</div>
+        <div style="margin-bottom:14px"><div class="big-stat">2025</div><div class="big-stat-lbl">The inflection year — post-pandemic career reset meets AI anxiety</div></div>
+        <div style="font-size:13px;color:var(--ink);line-height:1.75;margin-top:14px">India produces <strong>1.5M+ MBAs and engineers</strong> annually. By year 7–10 of their careers, the majority hit a ceiling: titles plateau, salaries compress, and traditional employment offers no clear path forward. Zarthi arrives at the precise moment of maximum frustration and maximum receptivity.</div>
+      </div>
+    </div>
+    <div class="insight-box"><p>"The professional class is not underserved — it is misdirected. Platforms serve either fresher acquisition or C-suite networking. The 5–15 year professional is the orphan of the digital economy."</p><cite>Synthesised from GWi, BCG Future of Work Report 2024</cite></div>
+    <div class="slide-footer"><span>Zarthi — Integrated Media Pitch</span><span>Slide 01 / 13</span></div>`
+  },
+  {
+    id:'audience', num:'02', label:'Audience Intelligence',
+    html:`
+    <div class="tag">Research — ICP Definition</div>
+    <div class="h2">Who Exactly Is the Zarthi Professional?</div>
+    <div class="h3">GWi Consumer Intelligence · LinkedIn Insight Tag Analysis · Primary Survey Synthesis</div>
+    <div class="audience-persona">
+      <div class="persona-card">
+        <div class="persona-head">
+          <div class="persona-avatar" style="background:#dbe9f5;color:#1a3a5c">AK</div>
+          <div><div class="persona-name">Arjun Kapoor</div><div class="persona-role">Senior Product Manager · 9 Years · Bengaluru</div></div>
+        </div>
+        <div class="persona-row"><div class="persona-key">Age band</div><div class="persona-value">30–36</div></div>
+        <div class="persona-row"><div class="persona-key">Income</div><div class="persona-value">₹22–55L CTC</div></div>
+        <div class="persona-row"><div class="persona-key">Primary devices</div><div class="persona-value">iPhone, MacBook</div></div>
+        <div class="persona-row"><div class="persona-key">Media consumed</div><div class="persona-value">LinkedIn, YouTube deep dives, Podcasts, Twitter/X</div></div>
+        <div class="rule" style="margin:10px 0"></div>
+        <div class="card-title" style="margin-bottom:8px">Pain signals</div>
+        <div class="pain-row"><div class="pain-dot"></div><div class="pain-text">Knows enough to see the glass ceiling, not enough to break it</div></div>
+        <div class="pain-row"><div class="pain-dot"></div><div class="pain-text">Wants a mentor but has no trusted access to one</div></div>
+        <div class="pain-row"><div class="pain-dot"></div><div class="pain-text">Thinks about consulting or starting up, doesn't know how</div></div>
+      </div>
+      <div class="persona-card">
+        <div class="persona-head">
+          <div class="persona-avatar" style="background:#f0e9d5;color:#7a5a10">PM</div>
+          <div><div class="persona-name">Priya Menon</div><div class="persona-role">Finance Lead · 12 Years · Mumbai</div></div>
+        </div>
+        <div class="persona-row"><div class="persona-key">Age band</div><div class="persona-value">34–40</div></div>
+        <div class="persona-row"><div class="persona-key">Income</div><div class="persona-value">₹30–70L CTC</div></div>
+        <div class="persona-row"><div class="persona-key">Primary devices</div><div class="persona-value">Android, iPad for consumption</div></div>
+        <div class="persona-row"><div class="persona-key">Media consumed</div><div class="persona-value">LinkedIn, Instagram (selective), WhatsApp communities</div></div>
+        <div class="rule" style="margin:10px 0"></div>
+        <div class="card-title" style="margin-bottom:8px">Pain signals</div>
+        <div class="pain-row"><div class="pain-dot"></div><div class="pain-text">Has deep functional expertise but narrow market positioning</div></div>
+        <div class="pain-row"><div class="pain-dot"></div><div class="pain-text">Considers freelance / fractional CFO but fears income instability</div></div>
+        <div class="pain-row"><div class="pain-dot"></div><div class="pain-text">Wants peer community, not another content feed</div></div>
+      </div>
+    </div>
+    <div class="three-col" style="margin-top:16px">
+      <div class="card" style="padding:14px">
+        <div class="card-title">Psychographic Profile</div>
+        <div class="pill gold">Ambition-Anxiety Duality</div>
+        <div class="pill gold">Status-Conscious</div>
+        <div class="pill gold">Research-First Buyer</div>
+        <div class="pill gold">Peer-Validation Seeker</div>
+        <div class="pill gold">Time-Poor</div>
+        <div class="src-bar" style="margin-top:10px"><span class="src-chip">GWi 2024</span></div>
+      </div>
+      <div class="card" style="padding:14px">
+        <div class="card-title">Platform Behaviour</div>
+        <div class="bar-row"><div class="bar-lbl">LinkedIn</div><div class="bar-track"><div class="bar-fill" style="width:82%"></div></div><div class="bar-val">82%</div></div>
+        <div class="bar-row"><div class="bar-lbl">YouTube</div><div class="bar-track"><div class="bar-fill" style="width:76%"></div></div><div class="bar-val">76%</div></div>
+        <div class="bar-row"><div class="bar-lbl">Instagram</div><div class="bar-track"><div class="bar-fill" style="width:61%"></div></div><div class="bar-val">61%</div></div>
+        <div class="bar-row"><div class="bar-lbl">Podcasts</div><div class="bar-track"><div class="bar-fill" style="width:44%"></div></div><div class="bar-val">44%</div></div>
+        <div class="src-bar"><span class="src-chip">GWi India Wave 5</span></div>
+      </div>
+      <div class="card" style="padding:14px">
+        <div class="card-title">Discovery Triggers</div>
+        <div class="pill">Peer referral</div>
+        <div class="pill">LinkedIn organic post</div>
+        <div class="pill">Google search (career intent)</div>
+        <div class="pill">Podcast guest feature</div>
+        <div class="pill">WhatsApp community share</div>
+        <div class="pill">Creator endorsement</div>
+        <div class="src-bar" style="margin-top:10px"><span class="src-chip">Primary Research</span></div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>Zarthi — Integrated Media Pitch</span><span>Slide 02 / 13</span></div>`
+  },
+  {
+    id:'search', num:'03', label:'Search Intelligence',
+    html:`
+    <div class="tag">Research — SEMrush · Google Keyword Planner · Google Trends</div>
+    <div class="h2">Search Tells Us Exactly When They're Ready</div>
+    <div class="h3">Intent mapping across career, learning, and entrepreneur search clusters — India market</div>
+    <div class="two-col">
+      <div>
+        <div class="seo-section">
+          <div class="cluster-head">Career Pivot & Growth Cluster</div>
+          <div class="kw-row"><div class="kw-term">how to switch career after 10 years</div><div style="display:flex;gap:6px;align-items:center"><div class="kw-vol">49K/mo</div><div class="kw-diff d-low">Low KD</div></div></div>
+          <div class="kw-row"><div class="kw-term">career growth stagnant what to do</div><div style="display:flex;gap:6px;align-items:center"><div class="kw-vol">28K/mo</div><div class="kw-diff d-low">Low KD</div></div></div>
+          <div class="kw-row"><div class="kw-term">mid career crisis solutions</div><div style="display:flex;gap:6px;align-items:center"><div class="kw-vol">18K/mo</div><div class="kw-diff d-low">Low KD</div></div></div>
+          <div class="kw-row"><div class="kw-term">senior manager job change</div><div style="display:flex;gap:6px;align-items:center"><div class="kw-vol">65K/mo</div><div class="kw-diff d-med">Med KD</div></div></div>
+        </div>
+        <div class="seo-section" style="margin-top:12px">
+          <div class="cluster-head">Mentorship & Skill Cluster</div>
+          <div class="kw-row"><div class="kw-term">find a mentor for career</div><div style="display:flex;gap:6px;align-items:center"><div class="kw-vol">33K/mo</div><div class="kw-diff d-low">Low KD</div></div></div>
+          <div class="kw-row"><div class="kw-term">executive mentoring program India</div><div style="display:flex;gap:6px;align-items:center"><div class="kw-vol">12K/mo</div><div class="kw-diff d-low">Low KD</div></div></div>
+          <div class="kw-row"><div class="kw-term">upskilling for senior professionals</div><div style="display:flex;gap:6px;align-items:center"><div class="kw-vol">21K/mo</div><div class="kw-diff d-med">Med KD</div></div></div>
+          <div class="kw-row"><div class="kw-term">professional development courses India</div><div style="display:flex;gap:6px;align-items:center"><div class="kw-vol">74K/mo</div><div class="kw-diff d-hi">High KD</div></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="seo-section">
+          <div class="cluster-head">Entrepreneurship & Freelance Cluster</div>
+          <div class="kw-row"><div class="kw-term">how to start a business while employed</div><div style="display:flex;gap:6px;align-items:center"><div class="kw-vol">41K/mo</div><div class="kw-diff d-low">Low KD</div></div></div>
+          <div class="kw-row"><div class="kw-term">freelance consultant how to start</div><div style="display:flex;gap:6px;align-items:center"><div class="kw-vol">36K/mo</div><div class="kw-diff d-low">Low KD</div></div></div>
+          <div class="kw-row"><div class="kw-term">fractional CXO India</div><div style="display:flex;gap:6px;align-items:center"><div class="kw-vol">8K/mo</div><div class="kw-diff d-low">Low KD</div></div></div>
+          <div class="kw-row"><div class="kw-term">build your own business India</div><div style="display:flex;gap:6px;align-items:center"><div class="kw-vol">55K/mo</div><div class="kw-diff d-med">Med KD</div></div></div>
+        </div>
+        <div class="card" style="margin-top:12px">
+          <div class="card-title">Google Trends Signal — Top YoY Growth Terms</div>
+          <div style="font-size:12px;font-family:sans-serif;color:rgba(13,13,13,0.6);line-height:1.6;margin-bottom:12px">Highest YoY growth in the ICP cohort (India, 25–40 age bracket)</div>
+          <div style="margin-bottom:10px">
+            <div style="font-family:sans-serif;font-size:12px;font-weight:600;color:var(--ink)">"side income for salaried professionals"</div>
+            <div style="display:flex;align-items:center;gap:6px;margin-top:5px"><div style="flex:1;height:5px;background:var(--mist);border-radius:3px"><div style="width:91%;height:100%;background:var(--green);border-radius:3px"></div></div><div style="font-family:sans-serif;font-size:10px;color:var(--green)">+91% YoY</div></div>
+          </div>
+          <div style="margin-bottom:10px">
+            <div style="font-family:sans-serif;font-size:12px;font-weight:600;color:var(--ink)">"how to monetize expertise"</div>
+            <div style="display:flex;align-items:center;gap:6px;margin-top:5px"><div style="flex:1;height:5px;background:var(--mist);border-radius:3px"><div style="width:74%;height:100%;background:var(--green);border-radius:3px"></div></div><div style="font-family:sans-serif;font-size:10px;color:var(--green)">+74% YoY</div></div>
+          </div>
+          <div>
+            <div style="font-family:sans-serif;font-size:12px;font-weight:600;color:var(--ink)">"career mentor online India"</div>
+            <div style="display:flex;align-items:center;gap:6px;margin-top:5px"><div style="flex:1;height:5px;background:var(--mist);border-radius:3px"><div style="width:62%;height:100%;background:var(--green);border-radius:3px"></div></div><div style="font-family:sans-serif;font-size:10px;color:var(--green)">+62% YoY</div></div>
+          </div>
+          <div class="src-bar" style="margin-top:10px"><span class="src-chip">Google Trends Q1 2025</span><span class="src-chip">SEMrush IN</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="insight-box"><p>The entire keyword universe around Zarthi's value proposition carries low to medium competition — this is a category being built in real-time. First-mover SEO advantage is substantial and time-sensitive.</p><cite>SEMrush Keyword Difficulty Analysis · India · 2025</cite></div>
+    <div class="slide-footer"><span>Zarthi — Integrated Media Pitch</span><span>Slide 03 / 13</span></div>`
+  },
+  {
+    id:'competitive', num:'04', label:'Competitive Landscape',
+    html:`
+    <div class="tag">Research — Competitive Intelligence</div>
+    <div class="h2">The Competitive Map Reveals a Clear White Space</div>
+    <div class="h3">Analysed across: Jobs, Mentoring, Skilling, Entrepreneur enablement — India + Global</div>
+    <div class="comp-grid">
+      <div class="comp-card"><div class="comp-name">LinkedIn</div><span class="comp-type t-jobs">Jobs + Network</span><div class="comp-gap">Massive reach but generic. Algorithm favours HR content. Not built for mid-career depth. No mentoring, no income-building. Broadly contested space with low trust for authentic guidance.</div></div>
+      <div class="comp-card"><div class="comp-name">Naukri / Monster</div><span class="comp-type t-jobs">Jobs Only</span><div class="comp-gap">Pure transactional job board. Zero ecosystem play. No skilling, no community, no business-building. Losing relevance with senior professionals who need more than listings.</div></div>
+      <div class="comp-card"><div class="comp-name">Coursera / Udemy</div><span class="comp-type t-skill">Skilling Only</span><div class="comp-gap">Generic course catalogues. Not personalised to career stage. No mentoring layer. No job-placement pipeline for experienced professionals. Content-heavy, community-light.</div></div>
+      <div class="comp-card"><div class="comp-name">Topmate / Mentro</div><span class="comp-type t-ment">Mentoring Only</span><div class="comp-gap">Single-point solution. No broader career ecosystem. Good for 1:1 sessions but lacks the holistic platform promise — jobs, commerce, skilling under one roof.</div></div>
+      <div class="comp-card"><div class="comp-name">Razorpay Learn / Teachable</div><span class="comp-type t-biz">Creator Commerce</span><div class="comp-gap">Suited for creators and teachers, not mid-career professionals. No career-services integration. Requires significant individual effort to monetise expertise.</div></div>
+      <div class="comp-card" style="border:1.5px solid var(--gold);background:#fefbf3"><div class="comp-name" style="color:var(--gold)">Zarthi</div><span class="comp-type" style="background:var(--gold-lt);color:#7a5a10">Full Ecosystem</span><div class="comp-gap" style="color:var(--ink)">The only platform connecting jobs + mentoring + skilling + business-building for the mid-career professional. No direct competitor owns this combination. The gap is real and open.</div></div>
+    </div>
+    <div class="two-col" style="margin-top:16px">
+      <div class="card">
+        <div class="card-title">White Space Opportunity</div>
+        <div class="opp-row"><div class="opp-num">01</div><div class="opp-text">No platform speaks specifically to the <em>5–15 year frustration</em> in India</div></div>
+        <div class="opp-row"><div class="opp-num">02</div><div class="opp-text">Mentoring + income building is an <em>untouched combination</em> at scale</div></div>
+        <div class="opp-row"><div class="opp-num">03</div><div class="opp-text">The phrase "professional commerce" is <em>search-orphaned</em> — no brand owns it</div></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Messaging Gap Analysis</div>
+        <div style="font-size:13px;color:var(--ink);line-height:1.75">Every existing platform speaks to <strong>getting a job</strong> or <strong>learning a skill</strong>. None speak to <strong>owning your career.</strong> None address the compound identity — experienced professional who wants to earn from expertise, not just execute for a salary. Zarthi's category is: <em>Professional Autonomy.</em></div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>Zarthi — Integrated Media Pitch</span><span>Slide 04 / 13</span></div>`
+  },
+  {
+    id:'positioning', num:'05', label:'Strategic Positioning',
+    html:`
+    <div class="tag">Strategy — Brand & Message Architecture</div>
+    <div class="h2">The Strategic Idea: "Own What You Know"</div>
+    <div class="h3">Positioning framework derived from audience research, competitive gaps, and cultural timing</div>
+    <div class="insight-box" style="margin-bottom:20px"><p>Zarthi is not a job board. It is not a course platform. It is the operating system for a professional who has decided that their expertise is their most valuable asset — and wants a platform that treats it that way.</p><cite>Proposed Brand Positioning — Zarthi 2025</cite></div>
+    <div class="three-col">
+      <div class="card">
+        <div class="card-title">Category Narrative</div>
+        <div style="font-size:13px;color:var(--ink);line-height:1.75">Traditional employment is a rental agreement with your own career. Zarthi is the deed. The shift from <em>employee to owner</em> is not about leaving a company — it starts with how you think about what you know.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Target Emotional Transformation</div>
+        <div class="bar-row" style="margin-bottom:10px"><div class="bar-lbl" style="min-width:80px;font-size:10px">Stuck</div><div style="font-size:16px;color:var(--red)">→</div><div style="font-family:sans-serif;font-size:11px;color:var(--green)">In Control</div></div>
+        <div class="bar-row" style="margin-bottom:10px"><div class="bar-lbl" style="min-width:80px;font-size:10px">Invisible</div><div style="font-size:16px;color:var(--red)">→</div><div style="font-family:sans-serif;font-size:11px;color:var(--green)">Recognised</div></div>
+        <div class="bar-row" style="margin-bottom:10px"><div class="bar-lbl" style="min-width:80px;font-size:10px">Trading time</div><div style="font-size:16px;color:var(--red)">→</div><div style="font-family:sans-serif;font-size:11px;color:var(--green)">Selling expertise</div></div>
+        <div class="bar-row"><div class="bar-lbl" style="min-width:80px;font-size:10px">Alone</div><div style="font-size:16px;color:var(--red)">→</div><div style="font-family:sans-serif;font-size:11px;color:var(--green)">In community</div></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Brand Voice Principles</div>
+        <div class="pill green">Direct, not preachy</div>
+        <div class="pill green">Aspirational, not hustle-culture</div>
+        <div class="pill green">Credible, not salesy</div>
+        <div class="pill green">Specific over generic</div>
+        <div class="pill green">Peer-to-peer tone</div>
+        <div style="margin-top:12px;font-family:sans-serif;font-size:11px;color:rgba(13,13,13,0.5)">The brand sounds like your most successful peer — not a recruiter, not a professor.</div>
+      </div>
+    </div>
+    <div class="two-col" style="margin-top:16px">
+      <div class="card">
+        <div class="card-title">Message Hierarchy by ICP Stage</div>
+        <table style="width:100%;font-family:sans-serif;font-size:11px;border-collapse:collapse">
+          <tr><td style="padding:8px 0;border-bottom:0.5px solid var(--mist);color:rgba(13,13,13,0.45);font-size:10px;text-transform:uppercase;letter-spacing:1px;width:80px">5–8 YOE</td><td style="padding:8px 0;border-bottom:0.5px solid var(--mist)">"Your experience is underpaid. Let's fix that."</td></tr>
+          <tr><td style="padding:8px 0;border-bottom:0.5px solid var(--mist);color:rgba(13,13,13,0.45);font-size:10px;text-transform:uppercase;letter-spacing:1px">9–12 YOE</td><td style="padding:8px 0;border-bottom:0.5px solid var(--mist)">"You've earned the right to stop starting over."</td></tr>
+          <tr><td style="padding:8px 0;color:rgba(13,13,13,0.45);font-size:10px;text-transform:uppercase;letter-spacing:1px">13–15 YOE</td><td style="padding:8px 0">"Build a business from what you already know."</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title">Proof Architecture</div>
+        <div style="font-size:12px;font-family:sans-serif;color:rgba(13,13,13,0.6);line-height:1.7">Every channel must carry one of three proof types: <strong>Outcome proof</strong> (member who earned from expertise), <strong>Credibility proof</strong> (mentor profiles, brand logos), or <strong>Community proof</strong> (peer stories, cohort results). No claim without a proof type attached.</div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>Zarthi — Integrated Media Pitch</span><span>Slide 05 / 13</span></div>`
+  },
+  {
+    id:'channels', num:'06', label:'Channel Architecture',
+    html:`
+    <div class="tag">Strategy — Integrated Channel Plan</div>
+    <div class="h2">Integrated Channel Architecture Across the Full Funnel</div>
+    <div class="h3">Mapped to awareness → recognition → interest → form fill / sign-up objectives</div>
+    <div class="funnel-wrap">
+      <div class="funnel-stage">
+        <div class="funnel-top" style="background:var(--steel);color:var(--gold)">Awareness</div>
+        <div class="funnel-body">
+          <p>Build mental availability. Make "Zarthi" synonymous with mid-career ownership. Target passive professionals.</p>
+          <div style="margin-bottom:4px"><span class="pill">LinkedIn Thought Leadership</span><span class="pill">YouTube Pre-roll</span><span class="pill">Podcast Sponsorships</span><span class="pill">SEO / Blog</span><span class="pill">Creator Seeding</span></div>
+          <div class="funnel-kpi">KPI: Reach · Share of Voice · Brand Search Lift</div>
+        </div>
+      </div>
+      <div class="funnel-stage">
+        <div class="funnel-top" style="background:var(--accent);color:#fff">Recognition</div>
+        <div class="funnel-body">
+          <p>Build familiarity and authority. Retarget warm audiences. Establish Zarthi as the credible choice.</p>
+          <div style="margin-bottom:4px"><span class="pill">LinkedIn Carousel Retargeting</span><span class="pill">YouTube Mid-roll</span><span class="pill">WhatsApp Communities</span><span class="pill">Display Retargeting</span><span class="pill">Email Nurture</span></div>
+          <div class="funnel-kpi">KPI: Recall Lift · CTR · Return Visit Rate</div>
+        </div>
+      </div>
+      <div class="funnel-stage">
+        <div class="funnel-top" style="background:var(--green);color:#fff">Interest</div>
+        <div class="funnel-body">
+          <p>Drive qualified intent. Get the right professional to explore, engage, and start a conversation with the platform.</p>
+          <div style="margin-bottom:4px"><span class="pill">Google Search (Intent)</span><span class="pill">LinkedIn Lead Gen Forms</span><span class="pill">Webinars / Events</span><span class="pill">SEO Landing Pages</span><span class="pill">Referral Engine</span></div>
+          <div class="funnel-kpi">KPI: Session Depth · Webinar Reg · Search CTR</div>
+        </div>
+      </div>
+      <div class="funnel-stage">
+        <div class="funnel-top" style="background:var(--gold);color:#fff">Conversion</div>
+        <div class="funnel-body">
+          <p>Drive form fills, sign-ups, first paid action. Capture high-intent traffic at peak decision moments.</p>
+          <div style="margin-bottom:4px"><span class="pill">Google Search Brand</span><span class="pill">LinkedIn Lead Forms</span><span class="pill">Direct Email</span><span class="pill">Community Invite</span><span class="pill">Referral Incentive</span></div>
+          <div class="funnel-kpi">KPI: Lead Volume · CPL · Sign-up Rate · CAC</div>
+        </div>
+      </div>
+    </div>
+    <div class="rule"></div>
+    <table class="channel-table">
+      <thead><tr><th>Channel</th><th>Funnel Role</th><th>Format</th><th>Targeting</th><th>Est. Reach / Mo</th></tr></thead>
+      <tbody>
+        <tr><td><strong>LinkedIn Ads</strong></td><td><span class="status-pill s-aw">Awareness</span> <span class="status-pill s-en">Conversion</span></td><td>Thought leadership, Lead Gen Forms, Carousel</td><td>Seniority 5–15yr, job function, industry</td><td>2.5–4M</td></tr>
+        <tr><td><strong>Google Search</strong></td><td><span class="status-pill s-en">Conversion</span></td><td>Intent keywords, RLSA, DSA</td><td>In-market career, mentor, business queries</td><td>High intent pool</td></tr>
+        <tr><td><strong>YouTube</strong></td><td><span class="status-pill s-aw">Awareness</span></td><td>6s bumpers, 15s pre-roll, long-form sponsorship</td><td>Career content viewers, finance, startup audiences</td><td>3–6M</td></tr>
+        <tr><td><strong>SEO / Content</strong></td><td><span class="status-pill s-aw">Awareness</span> <span class="status-pill s-en">Conversion</span></td><td>Cluster blogs, pillar pages, case studies</td><td>Organic search ICP</td><td>Compounds over 12mo</td></tr>
+        <tr><td><strong>Podcast Ads</strong></td><td><span class="status-pill s-aw">Awareness</span> <span class="status-pill s-co">Recognition</span></td><td>Host-read 60s mid-roll</td><td>Career, finance, entrepreneurship shows</td><td>500K–1.5M</td></tr>
+        <tr><td><strong>WhatsApp / Telegram</strong></td><td><span class="status-pill s-co">Recognition</span> <span class="status-pill s-en">Conversion</span></td><td>Curated community seeding, value drops</td><td>Professional community admins, sector-specific</td><td>Precision play</td></tr>
+        <tr><td><strong>Creator / Influencer</strong></td><td><span class="status-pill s-aw">Awareness</span> <span class="status-pill s-co">Recognition</span></td><td>LinkedIn native video, Instagram Reel</td><td>Mid-career creator audience: career, finance, startup</td><td>1–3M</td></tr>
+      </tbody>
+    </table>
+    <div class="slide-footer"><span>Zarthi — Integrated Media Pitch</span><span>Slide 06 / 13</span></div>`
+  },
+  {
+    id:'seo', num:'07', label:'SEO & Content',
+    html:`
+    <div class="tag">Execution — Organic Search & Content Engine</div>
+    <div class="h2">SEO as the Long Game: Building a Category in Search</div>
+    <div class="h3">Pillar-cluster content architecture mapped to ICP intent stages · SEMrush · Ahrefs · Google Search Console</div>
+    <div class="two-col">
+      <div>
+        <div class="card">
+          <div class="card-title">Content Pillar Architecture</div>
+          <div style="margin-bottom:14px">
+            <div style="font-family:sans-serif;font-size:12px;font-weight:600;color:var(--ink);margin-bottom:4px">Pillar 1: Career Ownership</div>
+            <div style="font-family:sans-serif;font-size:11px;color:rgba(13,13,13,0.55);line-height:1.6">Hub: "How to own your career after 10 years" — 20+ cluster articles on salary negotiation, career pivots, positioning strategy, external personal brand.</div>
+          </div>
+          <div style="margin-bottom:14px">
+            <div style="font-family:sans-serif;font-size:12px;font-weight:600;color:var(--ink);margin-bottom:4px">Pillar 2: Mentoring Intelligence</div>
+            <div style="font-family:sans-serif;font-size:11px;color:rgba(13,13,13,0.55);line-height:1.6">Hub: "Finding and maximising a mentor in your industry" — cluster: best mentors by sector, how mentoring works, ROI of mentoring.</div>
+          </div>
+          <div style="margin-bottom:14px">
+            <div style="font-family:sans-serif;font-size:12px;font-weight:600;color:var(--ink);margin-bottom:4px">Pillar 3: Professional Commerce</div>
+            <div style="font-family:sans-serif;font-size:11px;color:rgba(13,13,13,0.55);line-height:1.6">Hub: "Turn your expertise into income" — cluster: fractional work, consulting setup, course creation, community monetisation.</div>
+          </div>
+          <div>
+            <div style="font-family:sans-serif;font-size:12px;font-weight:600;color:var(--ink);margin-bottom:4px">Pillar 4: Business from Experience</div>
+            <div style="font-family:sans-serif;font-size:11px;color:rgba(13,13,13,0.55);line-height:1.6">Hub: "Build a business using what you already know" — cluster: solo consulting, MSME setup, bootstrapped business, side income to main income.</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <div class="card-title">Technical SEO Priorities</div>
+          <div class="pain-row"><div class="pain-dot" style="background:var(--accent)"></div><div class="pain-text">Core Web Vitals — LCP under 2.5s, INP under 200ms for mobile-first ICP</div></div>
+          <div class="pain-row"><div class="pain-dot" style="background:var(--accent)"></div><div class="pain-text">Schema markup: Person (mentors), Course, JobPosting, FAQPage</div></div>
+          <div class="pain-row"><div class="pain-dot" style="background:var(--accent)"></div><div class="pain-text">Entity-building: Zarthi as the authoritative entity for professional autonomy in India</div></div>
+          <div class="pain-row"><div class="pain-dot" style="background:var(--accent)"></div><div class="pain-text">Programmatic SEO: mentor profile pages, skill certification pages, job listing SEO</div></div>
+          <div class="pain-row"><div class="pain-dot" style="background:var(--accent)"></div><div class="pain-text">Backlink strategy: HR publications, startup media, career coach partnerships</div></div>
+        </div>
+        <div class="card" style="margin-top:12px">
+          <div class="card-title">6-Month SEO Milestone Targets</div>
+          <div class="bar-row"><div class="bar-lbl">Organic sessions</div><div class="bar-track"><div class="bar-fill" style="width:60%"></div></div><div class="bar-val">50K/mo</div></div>
+          <div class="bar-row"><div class="bar-lbl">Ranking keywords</div><div class="bar-track"><div class="bar-fill" style="width:45%"></div></div><div class="bar-val">500+</div></div>
+          <div class="bar-row"><div class="bar-lbl">Domain Authority</div><div class="bar-track"><div class="bar-fill" style="width:35%"></div></div><div class="bar-val">DA 35</div></div>
+          <div class="bar-row"><div class="bar-lbl">Organic leads</div><div class="bar-track"><div class="bar-fill" style="width:30%"></div></div><div class="bar-val">800/mo</div></div>
+          <div class="src-bar"><span class="src-chip">SEMrush Benchmarks</span><span class="src-chip">Industry Baseline</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="insight-box"><p>The SEO play for Zarthi is a category-creation game, not a competition game. Most high-value keywords have low keyword difficulty because no brand has planted a flag there. The window to be the authoritative result for "mid-career professional growth India" closes in 12–18 months as the category heats up.</p><cite>SEMrush Competitive Gap Analysis · India · 2025</cite></div>
+    <div class="slide-footer"><span>Zarthi — Integrated Media Pitch</span><span>Slide 07 / 13</span></div>`
+  },
+  {
+    id:'paid', num:'08', label:'Paid Media Plan',
+    html:`
+    <div class="tag">Execution — Paid Media Strategy</div>
+    <div class="h2">Paid Media: Precision Over Volume, Intent Over Impressions</div>
+    <div class="h3">Budget allocation, targeting logic, and creative strategy across paid channels</div>
+    <div class="two-col">
+      <div class="card">
+        <div class="card-title">Budget Architecture (Indicative Monthly Split)</div>
+        <div class="budget-row"><div class="budget-ch">LinkedIn Ads</div><div class="budget-bar"><div class="budget-fill" style="width:35%;background:var(--accent)"></div></div><div class="budget-pct">35%</div></div>
+        <div class="budget-row"><div class="budget-ch">Google Search</div><div class="budget-bar"><div class="budget-fill" style="width:25%;background:var(--green)"></div></div><div class="budget-pct">25%</div></div>
+        <div class="budget-row"><div class="budget-ch">YouTube</div><div class="budget-bar"><div class="budget-fill" style="width:18%;background:var(--red)"></div></div><div class="budget-pct">18%</div></div>
+        <div class="budget-row"><div class="budget-ch">Meta (Instagram)</div><div class="budget-bar"><div class="budget-fill" style="width:12%;background:var(--gold)"></div></div><div class="budget-pct">12%</div></div>
+        <div class="budget-row"><div class="budget-ch">Display / Retargeting</div><div class="budget-bar"><div class="budget-fill" style="width:6%;background:#888"></div></div><div class="budget-pct">6%</div></div>
+        <div class="budget-row"><div class="budget-ch">Podcast / Programmatic</div><div class="budget-bar"><div class="budget-fill" style="width:4%;background:#aaa"></div></div><div class="budget-pct">4%</div></div>
+        <div class="src-bar"><span class="src-chip">Subject to audience validation in Month 1</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">LinkedIn Campaign Architecture</div>
+        <div style="margin-bottom:12px">
+          <div style="font-family:sans-serif;font-size:11px;font-weight:600;color:var(--ink);margin-bottom:3px">Campaign Type 1: Thought Leadership (Awareness)</div>
+          <div style="font-family:sans-serif;font-size:11px;color:rgba(13,13,13,0.55);line-height:1.5">Document ads + single image. Target: 5–15yr seniority, relevant job functions, Tier 1 cities. Objective: Brand awareness. CPM-optimised.</div>
+        </div>
+        <div style="margin-bottom:12px">
+          <div style="font-family:sans-serif;font-size:11px;font-weight:600;color:var(--ink);margin-bottom:3px">Campaign Type 2: Lead Gen Forms (Conversion)</div>
+          <div style="font-family:sans-serif;font-size:11px;color:rgba(13,13,13,0.55);line-height:1.5">Pre-filled LGF with webinar/waitlist CTA. Target: Website visitors + engagement retargeting. Objective: CPL below ₹800.</div>
+        </div>
+        <div>
+          <div style="font-family:sans-serif;font-size:11px;font-weight:600;color:var(--ink);margin-bottom:3px">Campaign Type 3: Creator Amplification</div>
+          <div style="font-family:sans-serif;font-size:11px;color:rgba(13,13,13,0.55);line-height:1.5">Boost organic posts from Zarthi-associated creators. Audience: lookalike of best-converting profiles. Objective: social proof at scale.</div>
+        </div>
+      </div>
+    </div>
+    <div class="three-col" style="margin-top:16px">
+      <div class="card" style="padding:14px">
+        <div class="card-title">Google Search Strategy</div>
+        <div style="font-family:sans-serif;font-size:11px;color:rgba(13,13,13,0.6);line-height:1.6">Smart bidding (tCPA) on high-intent clusters. RLSA to prioritise returning visitors. Separate campaigns for each value pillar (jobs / mentoring / biz). No broad match in Phase 1 — exact and phrase only.</div>
+      </div>
+      <div class="card" style="padding:14px">
+        <div class="card-title">YouTube Strategy</div>
+        <div style="font-family:sans-serif;font-size:11px;color:rgba(13,13,13,0.6);line-height:1.6">Custom intent audiences: viewers of career, finance, MBA channels. 6s unskippable for brand. 15–30s skippable for message. Sequence 3 ads in 10 days: Problem → Solution → Social Proof.</div>
+      </div>
+      <div class="card" style="padding:14px">
+        <div class="card-title">Performance Benchmarks</div>
+        <div class="bar-row"><div class="bar-lbl" style="font-size:10px">LinkedIn CTR</div><div class="bar-track"><div class="bar-fill" style="width:60%"></div></div><div class="bar-val" style="font-size:10px">0.6%+</div></div>
+        <div class="bar-row"><div class="bar-lbl" style="font-size:10px">Google CPC</div><div class="bar-track"><div class="bar-fill" style="width:50%"></div></div><div class="bar-val" style="font-size:10px">₹45–90</div></div>
+        <div class="bar-row"><div class="bar-lbl" style="font-size:10px">CPL target</div><div class="bar-track"><div class="bar-fill" style="width:70%"></div></div><div class="bar-val" style="font-size:10px">₹600–900</div></div>
+        <div class="bar-row"><div class="bar-lbl" style="font-size:10px">ROAS Phase 3</div><div class="bar-track"><div class="bar-fill" style="width:40%"></div></div><div class="bar-val" style="font-size:10px">4–6x</div></div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>Zarthi — Integrated Media Pitch</span><span>Slide 08 / 13</span></div>`
+  },
+  {
+    id:'social', num:'09', label:'Social & Community',
+    html:`
+    <div class="tag">Execution — Social Media & Community Strategy</div>
+    <div class="h2">Social Is Where Trust Is Built, Not Just Clicks</div>
+    <div class="h3">Platform-by-platform strategy · Community architecture · Creator ecosystem map</div>
+    <div class="two-col">
+      <div class="card">
+        <div class="card-title">LinkedIn — Primary Social Battlefield</div>
+        <div style="font-family:sans-serif;font-size:12px;color:rgba(13,13,13,0.65);line-height:1.6;margin-bottom:12px">LinkedIn is where the ICP goes to perform their professional identity. Zarthi's LinkedIn content strategy must make them feel <em>seen</em> before it sells.</div>
+        <div style="margin-bottom:8px"><div style="font-family:sans-serif;font-size:11px;font-weight:600;color:var(--ink)">Content rhythm: 5x/week</div><div style="font-family:sans-serif;font-size:11px;color:rgba(13,13,13,0.5);line-height:1.5;margin-top:3px">Mon: Provocative career insight · Wed: Member spotlight/story · Thu: Research stat + Zarthi angle · Fri: Practical "how-to" content · Sun: Reflective/aspirational post</div></div>
+        <div style="font-family:sans-serif;font-size:11px;font-weight:600;color:var(--ink);margin-bottom:3px">Document carousels: the format that compounds</div>
+        <div style="font-family:sans-serif;font-size:11px;color:rgba(13,13,13,0.5)">"10 things your 15-year career taught you that no one will pay for — until now." High save + share rate = organic reach flywheel.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">YouTube — Long-Form Authority Channel</div>
+        <div style="font-family:sans-serif;font-size:12px;color:rgba(13,13,13,0.65);line-height:1.6;margin-bottom:12px">Build Zarthi's YouTube as a <em>career documentation channel</em>, not a product explainer channel. Real professionals, real journeys.</div>
+        <div class="pill">10–20 min "Career shift" documentaries</div>
+        <div class="pill">Expert interviews (mentor spotlights)</div>
+        <div class="pill">"Build your business" serialised content</div>
+        <div class="pill">Live Q&A with industry practitioners</div>
+        <div style="margin-top:10px;font-family:sans-serif;font-size:11px;color:rgba(13,13,13,0.5)">Cadence: 2 videos/month initially, scaling to weekly. SEO-optimised titles tied to keyword clusters.</div>
+      </div>
+    </div>
+    <div class="two-col" style="margin-top:16px">
+      <div class="card">
+        <div class="card-title">WhatsApp & Telegram Community Architecture</div>
+        <div style="font-family:sans-serif;font-size:11px;color:rgba(13,13,13,0.6);line-height:1.6;margin-bottom:10px">Zarthi should own professional communities, not just advertise in them.</div>
+        <div class="opp-row"><div class="opp-num" style="font-size:14px">01</div><div class="opp-text" style="font-size:12px">Launch "Zarthi Inner Circle" — curated WhatsApp group per sector (Finance, Tech, Marketing, Operations). 50 founding members per group. Invite-only.</div></div>
+        <div class="opp-row"><div class="opp-num" style="font-size:14px">02</div><div class="opp-text" style="font-size:12px">Seed each group with a practitioner mentor. Weekly insight drops. Monthly live call.</div></div>
+        <div class="opp-row"><div class="opp-num" style="font-size:14px">03</div><div class="opp-text" style="font-size:12px">Community becomes a pipeline — trusted members refer and convert at 4–6x higher rates than cold traffic.</div></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Creator & Influencer Ecosystem</div>
+        <div style="font-family:sans-serif;font-size:11px;color:rgba(13,13,13,0.6);line-height:1.6;margin-bottom:10px">Tier the creator strategy not just by size but by relevance and trust index:</div>
+        <div class="bar-row"><div class="bar-lbl" style="font-size:10px">Tier 1: Macro (500K+)</div><div class="bar-track"><div class="bar-fill" style="width:25%;background:var(--accent)"></div></div><div class="bar-val" style="font-size:10px">2–3</div></div>
+        <div class="bar-row"><div class="bar-lbl" style="font-size:10px">Tier 2: Mid (50–200K)</div><div class="bar-track"><div class="bar-fill" style="width:45%;background:var(--green)"></div></div><div class="bar-val" style="font-size:10px">8–12</div></div>
+        <div class="bar-row"><div class="bar-lbl" style="font-size:10px">Tier 3: Micro (10–50K)</div><div class="bar-track"><div class="bar-fill" style="width:80%;background:var(--gold)"></div></div><div class="bar-val" style="font-size:10px">25–40</div></div>
+        <div style="margin-top:10px;font-family:sans-serif;font-size:11px;color:rgba(13,13,13,0.5)">Target niches: career coaches, finance educators, startup storytellers, ex-corporate turned entrepreneur. Authenticity over reach.</div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>Zarthi — Integrated Media Pitch</span><span>Slide 09 / 13</span></div>`
+  },
+  {
+    id:'phasing', num:'10', label:'Campaign Phasing',
+    html:`
+    <div class="tag">Strategy — 18-Month Phased Execution Plan</div>
+    <div class="h2">Three Phases, One Compound Story</div>
+    <div class="h3">Each phase builds the equity the next phase converts — no phase is isolated</div>
+    <div class="phase-strip">
+      <div class="phase-block p1">
+        <div class="phase-head">Phase 1</div>
+        <div class="phase-period">Months 1–4<br><em style="font-style:italic;font-size:13px">Signal & Seed</em></div>
+        <div class="phase-obj">Objective: Brand awareness + category narrative launch. Establish Zarthi in the professional consciousness. Zero pressure, high value.</div>
+        <div style="font-family:sans-serif;font-size:10px;font-weight:600;color:#7a5a10;margin-bottom:6px">KEY ACTIVITIES</div>
+        <div class="phase-ch"><span class="ch-dot" style="background:#7a5a10"></span>LinkedIn organic content engine live</div>
+        <div class="phase-ch"><span class="ch-dot" style="background:#7a5a10"></span>SEO foundation + 40 pillar articles</div>
+        <div class="phase-ch"><span class="ch-dot" style="background:#7a5a10"></span>YouTube channel launch (4 hero videos)</div>
+        <div class="phase-ch"><span class="ch-dot" style="background:#7a5a10"></span>3 podcast sponsorships (mid-roll)</div>
+        <div class="phase-ch"><span class="ch-dot" style="background:#7a5a10"></span>GWi research — ICP validation study</div>
+        <div class="phase-ch"><span class="ch-dot" style="background:#7a5a10"></span>Waitlist campaign launch (LinkedIn LGF)</div>
+        <div style="margin-top:14px;font-family:sans-serif;font-size:10px;background:rgba(201,168,76,0.2);padding:7px 10px;border-radius:4px;color:#7a5a10"><strong>Target:</strong> 50K reach/wk · 5,000 waitlist signups · Brand search baseline set</div>
+      </div>
+      <div class="phase-block p2">
+        <div class="phase-head">Phase 2</div>
+        <div class="phase-period">Months 5–10<br><em style="font-style:italic;font-size:13px">Build & Amplify</em></div>
+        <div class="phase-obj">Objective: Recognition + interest generation. Convert awareness into active consideration. First community cohorts launched.</div>
+        <div style="font-family:sans-serif;font-size:10px;font-weight:600;color:#1a3a5c;margin-bottom:6px">KEY ACTIVITIES</div>
+        <div class="phase-ch"><span class="ch-dot" style="background:#1a3a5c"></span>Paid LinkedIn + Google Search scaled</div>
+        <div class="phase-ch"><span class="ch-dot" style="background:#1a3a5c"></span>YouTube pre-roll retargeting live</div>
+        <div class="phase-ch"><span class="ch-dot" style="background:#1a3a5c"></span>Creator campaign (Tier 2+3) activated</div>
+        <div class="phase-ch"><span class="ch-dot" style="background:#1a3a5c"></span>WhatsApp Inner Circle — 5 sector groups</div>
+        <div class="phase-ch"><span class="ch-dot" style="background:#1a3a5c"></span>Monthly webinars (mentor showcase)</div>
+        <div class="phase-ch"><span class="ch-dot" style="background:#1a3a5c"></span>Email nurture sequences live (3-track)</div>
+        <div style="margin-top:14px;font-family:sans-serif;font-size:10px;background:rgba(26,58,92,0.1);padding:7px 10px;border-radius:4px;color:#1a3a5c"><strong>Target:</strong> 2M monthly reach · 25,000 form fills · CPL ≤ ₹800 · 500 community members</div>
+      </div>
+      <div class="phase-block p3">
+        <div class="phase-head">Phase 3</div>
+        <div class="phase-period">Months 11–18<br><em style="font-style:italic;font-size:13px">Scale & Compound</em></div>
+        <div class="phase-obj">Objective: Conversion + retention flywheel. Paid channels optimised on conversion data. SEO compound returns materialise. Referral engine live.</div>
+        <div style="font-family:sans-serif;font-size:10px;font-weight:600;color:#1a5a3a;margin-bottom:6px">KEY ACTIVITIES</div>
+        <div class="phase-ch"><span class="ch-dot" style="background:#1a5a3a"></span>Referral + member advocacy program</div>
+        <div class="phase-ch"><span class="ch-dot" style="background:#1a5a3a"></span>Programmatic SEO at scale (mentor pages)</div>
+        <div class="phase-ch"><span class="ch-dot" style="background:#1a5a3a"></span>Tier 1 creator partnerships (equity model)</div>
+        <div class="phase-ch"><span class="ch-dot" style="background:#1a5a3a"></span>PR / earned media — category positioning</div>
+        <div class="phase-ch"><span class="ch-dot" style="background:#1a5a3a"></span>Annual "State of the Professional" report</div>
+        <div class="phase-ch"><span class="ch-dot" style="background:#1a5a3a"></span>Lookalike audience expansion — Tier 2 cities</div>
+        <div style="margin-top:14px;font-family:sans-serif;font-size:10px;background:rgba(26,90,58,0.1);padding:7px 10px;border-radius:4px;color:#1a5a3a"><strong>Target:</strong> 80K organic sessions · CAC below ₹1,500 · 30% referral share · ROAS 4x+</div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:20px;padding:18px 22px">
+      <div class="card-title">Phasing Logic — Why This Sequence</div>
+      <div style="font-size:13px;color:var(--ink);line-height:1.75">Phase 1 is about earning the right to sell — by demonstrating category authority before asking for anything. Phase 2 activates paid infrastructure only after organic signals validate audience response. Phase 3 lets the channel mix shift toward lower-cost referral and SEO as trust compounds. This avoids the trap of spending on acquisition before the brand has permission to convert.</div>
+    </div>
+    <div class="slide-footer"><span>Zarthi — Integrated Media Pitch</span><span>Slide 10 / 13</span></div>`
+  },
+  {
+    id:'pillars', num:'11', label:'Content Pillars',
+    html:`
+    <div class="tag">Execution — Content Strategy</div>
+    <div class="h2">Four Content Pillars, One Platform Idea</div>
+    <div class="h3">Every piece of content maps to a pillar and a funnel stage — no orphaned content</div>
+    <div class="pillar-grid">
+      <div class="pillar p-teal">
+        <div class="pillar-ico">◎</div>
+        <div class="pillar-name">Pillar 1 — The Career Reckoning</div>
+        <div class="pillar-desc">Content that holds a mirror to mid-career frustration. Not inspirational — confrontational. Data-backed truths about salary ceilings, career plateaus, and the employment contract that no longer works for professionals with experience.</div>
+        <div class="pillar-formats">Formats: LinkedIn carousels · Google Trends data drops · Stat-led opinion posts · Short documentary video<br>Funnel stage: Awareness · Recognition</div>
+      </div>
+      <div class="pillar p-blue">
+        <div class="pillar-ico">⬡</div>
+        <div class="pillar-name">Pillar 2 — The Expert Economy</div>
+        <div class="pillar-desc">Content that frames expertise as the new capital. How to identify, package, price, and distribute what you know. Covers mentoring, consulting, course creation, fractional work. Practical, not theoretical.</div>
+        <div class="pillar-formats">Formats: How-to blog clusters · YouTube interviews · Email masterclasses · Webinar series<br>Funnel stage: Interest · Consideration</div>
+      </div>
+      <div class="pillar p-amber">
+        <div class="pillar-ico">◈</div>
+        <div class="pillar-name">Pillar 3 — Member Stories</div>
+        <div class="pillar-desc">The social proof engine. Real professionals who changed the terms of their career using Zarthi. Not testimonials — honest career documentaries. Struggle, decision, outcome. No polished PR gloss.</div>
+        <div class="pillar-formats">Formats: Long-form LinkedIn posts · YouTube mini-docs · Podcast appearances · Community spotlights<br>Funnel stage: Recognition · Conversion</div>
+      </div>
+      <div class="pillar p-steel">
+        <div class="pillar-ico">▣</div>
+        <div class="pillar-name">Pillar 4 — The Research Desk</div>
+        <div class="pillar-desc">Zarthi-owned research no one else produces. Annual "State of the Mid-Career Professional" report, salary benchmarking data, mentoring ROI studies. Creates media coverage, backlinks, and positions Zarthi as the intelligence layer of the category.</div>
+        <div class="pillar-formats">Formats: Annual white paper · Data infographics · LinkedIn native research posts · Press-ready stats<br>Funnel stage: Awareness · Authority (all stages)</div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:20px">
+      <div class="card-title">Content Governance Rules</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px">
+        <div><div style="font-family:sans-serif;font-size:11px;font-weight:600;color:var(--ink);margin-bottom:4px">The 70/20/10 Mix</div><div style="font-family:sans-serif;font-size:11px;color:rgba(13,13,13,0.55);line-height:1.5">70% Pillar 1+2 (value-first), 20% Pillar 3 (proof), 10% Pillar 4 (research &amp; PR).</div></div>
+        <div><div style="font-family:sans-serif;font-size:11px;font-weight:600;color:var(--ink);margin-bottom:4px">Platform-Native First</div><div style="font-family:sans-serif;font-size:11px;color:rgba(13,13,13,0.55);line-height:1.5">Every piece of content is created for its distribution platform first. No repurposing that looks like repurposing.</div></div>
+        <div><div style="font-family:sans-serif;font-size:11px;font-weight:600;color:var(--ink);margin-bottom:4px">Proof Before Claim</div><div style="font-family:sans-serif;font-size:11px;color:rgba(13,13,13,0.55);line-height:1.5">No content claims a benefit without attaching a proof type. No claim goes naked onto the internet.</div></div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>Zarthi — Integrated Media Pitch</span><span>Slide 11 / 13</span></div>`
+  },
+  {
+    id:'measurement', num:'12', label:'KPIs & Measurement',
+    html:`
+    <div class="tag">Measurement — KPI Framework & Analytics Stack</div>
+    <div class="h2">What Gets Measured Gets Managed</div>
+    <div class="h3">North Star metric + funnel KPIs + channel-level metrics · Reporting cadence defined</div>
+    <div class="insight-box" style="margin-bottom:20px"><p>North Star Metric: Qualified Platform Sign-ups per Month — defined as a verified professional with 5+ years experience who completes onboarding. Every channel, every campaign, every piece of content is evaluated against its upstream contribution to this number.</p><cite>Measurement Framework — Zarthi 2025</cite></div>
+    <table class="kpi-table">
+      <thead><tr><th>Funnel Stage</th><th>KPI</th><th>Phase 1 Target</th><th>Phase 2 Target</th><th>Phase 3 Target</th><th>Tool</th></tr></thead>
+      <tbody>
+        <tr><td><span class="status-pill s-aw">Awareness</span></td><td>Weekly Organic Reach (LinkedIn + YT)</td><td>50K</td><td>250K</td><td>500K+</td><td>LinkedIn Analytics · YT Studio</td></tr>
+        <tr><td><span class="status-pill s-aw">Awareness</span></td><td>Brand Search Volume (Google)</td><td>Baseline set</td><td>+80% vs baseline</td><td>+250% vs baseline</td><td>GSC · SEMrush</td></tr>
+        <tr><td><span class="status-pill s-co">Recognition</span></td><td>Content Saves + Shares (LinkedIn)</td><td>500/mo</td><td>3,000/mo</td><td>8,000/mo</td><td>LinkedIn Campaign Manager</td></tr>
+        <tr><td><span class="status-pill s-co">Recognition</span></td><td>Email Open Rate</td><td>N/A</td><td>32%+</td><td>38%+</td><td>Customer.io / Mailchimp</td></tr>
+        <tr><td><span class="status-pill s-en">Interest</span></td><td>Webinar Registrations / Month</td><td>N/A</td><td>500+</td><td>1,500+</td><td>Zoom / Hopin</td></tr>
+        <tr><td><span class="status-pill s-en">Interest</span></td><td>SEO Organic Sessions / Month</td><td>10K</td><td>50K</td><td>120K</td><td>GSC · Ahrefs</td></tr>
+        <tr><td><span class="status-pill s-en">Conversion</span></td><td>Form Fills / Qualified Leads</td><td>1,000</td><td>8,000</td><td>20,000</td><td>HubSpot CRM</td></tr>
+        <tr><td><span class="status-pill s-en">Conversion</span></td><td>Cost Per Qualified Lead (CPL)</td><td>₹1,200</td><td>₹800</td><td>₹500</td><td>LinkedIn CM · Google Ads</td></tr>
+        <tr><td><span class="status-pill s-en">Conversion</span></td><td>Platform Sign-up Rate (Lead → User)</td><td>N/A</td><td>18%</td><td>28%</td><td>Mixpanel · Amplitude</td></tr>
+        <tr><td><span class="status-pill s-en">Conversion</span></td><td>Referral Share of New Sign-ups</td><td>N/A</td><td>10%</td><td>30%</td><td>ReferralHero / Custom</td></tr>
+      </tbody>
+    </table>
+    <div class="three-col" style="margin-top:16px">
+      <div class="card" style="padding:14px">
+        <div class="card-title">Analytics Stack</div>
+        <div class="pill">Google Analytics 4</div>
+        <div class="pill">Google Search Console</div>
+        <div class="pill">SEMrush</div>
+        <div class="pill">LinkedIn Campaign Manager</div>
+        <div class="pill">HubSpot CRM</div>
+        <div class="pill">GWi (quarterly pulse)</div>
+        <div class="pill">Mixpanel / Amplitude</div>
+        <div class="pill">Ahrefs</div>
+      </div>
+      <div class="card" style="padding:14px">
+        <div class="card-title">Reporting Cadence</div>
+        <div class="pain-row"><div class="pain-dot" style="background:var(--accent)"></div><div class="pain-text">Weekly: Paid performance dashboard (automated)</div></div>
+        <div class="pain-row"><div class="pain-dot" style="background:var(--accent)"></div><div class="pain-text">Bi-weekly: Channel mix review + budget reallocation</div></div>
+        <div class="pain-row"><div class="pain-dot" style="background:var(--accent)"></div><div class="pain-text">Monthly: Full funnel review + SEO snapshot</div></div>
+        <div class="pain-row"><div class="pain-dot" style="background:var(--accent)"></div><div class="pain-text">Quarterly: GWi audience pulse + strategy recalibration</div></div>
+      </div>
+      <div class="card" style="padding:14px">
+        <div class="card-title">Decision Rules</div>
+        <div style="font-family:sans-serif;font-size:11px;color:rgba(13,13,13,0.6);line-height:1.65">If a channel's CPL exceeds target by 40% for 3 consecutive weeks — pause and reallocate. No channel gets budget defended by brand value alone. Every rupee must justify its funnel contribution.</div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>Zarthi — Integrated Media Pitch</span><span>Slide 12 / 13</span></div>`
+  },
+  {
+    id:'next', num:'13', label:'Next Steps',
+    html:`
+    <div class="tag">Next Steps</div>
+    <div class="h2">From Pitch to Plan in 30 Days</div>
+    <div class="h3">Proposed immediate actions to move from strategy to execution</div>
+    <div class="three-col">
+      <div class="card" style="border-top:2px solid var(--gold)">
+        <div class="card-title" style="color:var(--gold)">Week 1–2</div>
+        <div class="h3" style="margin-bottom:12px">Validation & Setup</div>
+        <div class="pain-row"><div class="pain-dot" style="background:var(--gold)"></div><div class="pain-text">GWi audience intelligence deep-dive commissioned — validate ICP hypothesis with behavioural data</div></div>
+        <div class="pain-row"><div class="pain-dot" style="background:var(--gold)"></div><div class="pain-text">SEMrush keyword audit finalised and prioritised — 100 target terms with difficulty and opportunity scores</div></div>
+        <div class="pain-row"><div class="pain-dot" style="background:var(--gold)"></div><div class="pain-text">LinkedIn Campaign Manager account structure set up; audience segments built</div></div>
+        <div class="pain-row"><div class="pain-dot" style="background:var(--gold)"></div><div class="pain-text">Content calendar for Month 1 approved across all organic channels</div></div>
+      </div>
+      <div class="card" style="border-top:2px solid var(--accent)">
+        <div class="card-title" style="color:var(--accent)">Week 3–4</div>
+        <div class="h3" style="margin-bottom:12px">Launch Preparation</div>
+        <div class="pain-row"><div class="pain-dot" style="background:var(--accent)"></div><div class="pain-text">First 10 content pieces produced and scheduled (LinkedIn + YouTube script)</div></div>
+        <div class="pain-row"><div class="pain-dot" style="background:var(--accent)"></div><div class="pain-text">Podcast outreach to 8 target shows — placement deals negotiated</div></div>
+        <div class="pain-row"><div class="pain-dot" style="background:var(--accent)"></div><div class="pain-text">Creator shortlist finalised (Tier 2/3); 5 initial partnerships agreed</div></div>
+        <div class="pain-row"><div class="pain-dot" style="background:var(--accent)"></div><div class="pain-text">GA4 + Search Console + CRM integration configured and tested</div></div>
+      </div>
+      <div class="card" style="border-top:2px solid var(--green)">
+        <div class="card-title" style="color:var(--green)">Month 2</div>
+        <div class="h3" style="margin-bottom:12px">Go Live</div>
+        <div class="pain-row"><div class="pain-dot" style="background:var(--green)"></div><div class="pain-text">LinkedIn content engine running; first paid campaigns live with ₹2L test budget</div></div>
+        <div class="pain-row"><div class="pain-dot" style="background:var(--green)"></div><div class="pain-text">First hero YouTube video published; SEO cluster articles indexed</div></div>
+        <div class="pain-row"><div class="pain-dot" style="background:var(--green)"></div><div class="pain-text">Waitlist campaign active — 1,000 sign-up target by end of month</div></div>
+        <div class="pain-row"><div class="pain-dot" style="background:var(--green)"></div><div class="pain-text">First bi-weekly performance review with Zarthi team; budget reallocation on data</div></div>
+      </div>
+    </div>
+    <div class="insight-box" style="margin-top:24px">
+      <p>The single most important decision Zarthi makes in the next 90 days is not which channel to invest in — it is what it believes about its audience. The ICP hypothesis (5–15 years, pain of employment) is well-reasoned. The strategy above is built around validating and scaling that hypothesis. Everything else follows from there.</p>
+      <cite>Integrated Media Group — Strategy Summary</cite>
+    </div>
+    <div style="margin-top:24px;padding:20px;background:var(--mist);border-radius:var(--r);text-align:center">
+      <div style="font-family:sans-serif;font-size:13px;color:rgba(13,13,13,0.6);margin-bottom:4px">Integrated Media Group</div>
+      <div style="font-family:sans-serif;font-size:11px;color:rgba(13,13,13,0.35)">Confidential — Prepared exclusively for Zarthi · 2025</div>
+    </div>
+    <div class="slide-footer"><span>Zarthi — Integrated Media Pitch</span><span>Slide 13 / 13</span></div>`
+  }
+];
+
+const navContainer = document.getElementById('nav-items');
+const slideContainer = document.getElementById('slide-container');
+let current = 0;
+
+slides.forEach((s,i) => {
+  const ni = document.createElement('div');
+  ni.className = 'nav-item' + (i===0 ? ' active' : '');
+  ni.innerHTML = `<div class="nav-num">${s.num}</div><div class="nav-label">${s.label}</div>`;
+  ni.addEventListener('click', () => goTo(i));
+  navContainer.appendChild(ni);
+
+  const sd = document.createElement('div');
+  sd.className = 'slide' + (i===0 ? ' active' : '');
+  sd.innerHTML = s.html;
+  slideContainer.appendChild(sd);
+});
+
+function goTo(idx) {
+  document.querySelectorAll('.nav-item')[current].classList.remove('active');
+  document.querySelectorAll('.slide')[current].classList.remove('active');
+  current = idx;
+  document.querySelectorAll('.nav-item')[current].classList.add('active');
+  document.querySelectorAll('.slide')[current].classList.add('active');
+  slideContainer.scrollTop = 0;
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { if (current < slides.length-1) goTo(current+1); }
+  if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { if (current > 0) goTo(current-1); }
+});
+</script>
+</body>
+</html>
